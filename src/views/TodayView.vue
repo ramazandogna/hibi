@@ -328,7 +328,7 @@ function openHabit(habitId: string) {
           @click="tour.restart()"
         >
           <span
-            class="bg-sea flex size-10 shrink-0 items-center justify-center rounded-xl text-white"
+            class="bg-sea text-on-primary flex size-10 shrink-0 items-center justify-center rounded-xl"
             aria-hidden="true"
           >
             <Compass class="size-5" />

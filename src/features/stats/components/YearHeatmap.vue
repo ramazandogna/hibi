@@ -107,7 +107,7 @@ onMounted(() => {
               :data-date="day"
               :disabled="!noteDays?.has(day)"
               :aria-label="noteDays?.has(day) ? `${day} — ${$t('year.hasNote')}` : day"
-              class="rounded-cell after:bg-ink relative size-2.5 after:absolute after:inset-0 after:m-auto after:hidden after:size-[4px] after:rounded-full after:transition-transform after:content-[''] data-[note]:cursor-pointer data-[note]:before:absolute data-[note]:before:-inset-1 data-[note]:before:content-[''] data-[note]:after:block data-[note]:hover:after:scale-150"
+              class="rounded-day after:bg-ink relative size-2.5 after:absolute after:inset-0 after:m-auto after:hidden after:size-[4px] after:rounded-full after:transition-transform after:content-[''] data-[note]:cursor-pointer data-[note]:before:absolute data-[note]:before:-inset-1 data-[note]:before:content-[''] data-[note]:after:block data-[note]:hover:after:scale-150"
               :data-note="noteDays?.has(day) ? '' : undefined"
               :class="
                 dayCellClass({
@@ -127,7 +127,7 @@ onMounted(() => {
       v-if="noteDays && noteDays.size > 0"
       class="text-ink-soft flex items-center gap-1.5 text-[10px]"
     >
-      <span class="rounded-cell relative inline-block size-2.5" :class="KIND_META[kind].empty">
+      <span class="rounded-day relative inline-block size-2.5" :class="KIND_META[kind].empty">
         <span class="bg-ink absolute inset-0 m-auto size-[4px] rounded-full" />
       </span>
       {{ $t('year.noteLegend') }}

@@ -8,7 +8,7 @@ const emit = defineEmits<{ select: [value: number] }>()
 </script>
 
 <template>
-  <section class="bg-sea/5 border-sea/25 rounded-card flex flex-col gap-3 border p-4">
+  <section class="bg-scale/5 border-scale/25 rounded-card flex flex-col gap-3 border p-4">
     <div class="flex flex-col gap-0.5">
       <p class="text-ink text-sm font-medium">
         {{ $t('entry.checkInTitle', { name: habitName }) }}
@@ -28,7 +28,7 @@ const emit = defineEmits<{ select: [value: number] }>()
         @click="emit('select', level.value)"
       >
         <span
-          class="bg-sea flex size-10 items-center justify-center rounded-full text-sm font-semibold text-white transition-transform duration-100 active:scale-90"
+          class="bg-scale text-on-scale flex size-10 items-center justify-center rounded-full text-sm font-semibold transition-transform duration-100 active:scale-90"
           :class="level.opacity"
         >
           {{ level.value }}

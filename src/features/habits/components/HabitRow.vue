@@ -146,7 +146,7 @@ function onTodayTap() {
           @click.stop="onDayTap(day)"
         >
           <span
-            class="rounded-cell size-6"
+            class="rounded-day size-6"
             :class="
               dayCellClass({
                 kind: habit.kind,

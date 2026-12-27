@@ -15,6 +15,48 @@ const VAPID_PUBLIC_KEY = import.meta.env.VITE_VAPID_PUBLIC_KEY ?? ''
 export const pushConfigured = VAPID_PUBLIC_KEY.length > 0
 
 /**
+ * Retires the worker Hibi registered while it lived at the domain's root.
+ *
+ * Its scope covers /app/ too, so until it is gone `serviceWorker.ready` can
+ * answer with it, and a subscription made on it would die with it.
+ *
+ * @returns Whether that worker held this browser's push subscription.
+ */
+async function retireRootWorker(): Promise<boolean> {
+  const root = await navigator.serviceWorker.getRegistration('/')
+  if (!root || root.scope !== `${window.location.origin}/`) return false
+
+  const hadPush = (await root.pushManager?.getSubscription()) != null
+  await root.unregister()
+
+  return hadPush
+}
+
+let rootWorkerRetired: Promise<boolean> | undefined
+
+/** Resolves once the root worker is gone; the work happens once per load. */
+function whenRootWorkerRetired(): Promise<boolean> {
+  rootWorkerRetired ??= retireRootWorker().catch(() => false)
+  return rootWorkerRetired
+}
+
+/** This app's own registration, never the retired one. */
+async function appRegistration(): Promise<ServiceWorkerRegistration> {
+  await whenRootWorkerRetired()
+  return navigator.serviceWorker.ready
+}
+
+/**
+ * Moves reminders from the root worker to the app's, once, without asking.
+ *
+ * Needs a session, because the new subscription is stored against the account.
+ */
+export async function carryPushOver(): Promise<void> {
+  if (!('serviceWorker' in navigator)) return
+  if (await whenRootWorkerRetired()) await subscribeToPush()
+}
+
+/**
  * `applicationServerKey` wants raw bytes, and VAPID keys travel as base64url.
  *
  * `atob` needs standard base64, so the URL-safe characters are swapped back and
@@ -59,7 +101,7 @@ export async function subscribeToPush(): Promise<boolean> {
   }
 
   try {
-    const registration = await navigator.serviceWorker.ready
+    const registration = await appRegistration()
 
     const subscription =
       (await registration.pushManager.getSubscription()) ??
@@ -103,7 +145,7 @@ export async function hasPushSubscription(): Promise<boolean> {
   if (!pushConfigured || !('serviceWorker' in navigator)) return false
 
   try {
-    const registration = await navigator.serviceWorker.ready
+    const registration = await appRegistration()
 
     return (await registration.pushManager.getSubscription()) !== null
   } catch {
@@ -121,7 +163,7 @@ export async function unsubscribeFromPush(): Promise<void> {
   if (!('serviceWorker' in navigator)) return
 
   try {
-    const registration = await navigator.serviceWorker.ready
+    const registration = await appRegistration()
     const subscription = await registration.pushManager.getSubscription()
     if (!subscription) return
 

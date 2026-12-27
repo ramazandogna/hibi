@@ -65,12 +65,12 @@ export const KIND_META: Record<HabitKind, KindMeta> = {
     isBinary: true,
   },
   scale: {
-    fill: 'bg-sea',
-    soft: 'bg-sea/15',
-    text: 'text-sea',
-    onFill: 'text-on-primary',
-    card: 'bg-sea/5 border-sea/25 shadow-sm shadow-sea/20',
-    empty: 'bg-sea/15',
+    fill: 'bg-scale',
+    soft: 'bg-scale/15',
+    text: 'text-scale',
+    onFill: 'text-on-scale',
+    card: 'bg-scale/5 border-scale/25 shadow-sm shadow-scale/20',
+    empty: 'bg-scale/15',
     isBinary: false,
   },
 }
@@ -91,7 +91,7 @@ const SCALE_OPACITY = ['opacity-20', 'opacity-40', 'opacity-60', 'opacity-80', '
  * @example
  * ```ts
  * dayCellClass({ kind: 'build', isMarked: true })            // 'bg-leaf'
- * dayCellClass({ kind: 'scale', isMarked: true, value: 3 })  // 'bg-sea opacity-60'
+ * dayCellClass({ kind: 'scale', isMarked: true, value: 3 })  // 'bg-scale opacity-60'
  * dayCellClass({ kind: 'quit', isMarked: false })            // 'bg-mist'
  * ```
  */

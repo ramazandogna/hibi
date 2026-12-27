@@ -30,6 +30,10 @@ const preference = useLocalePreference()
         :labels="ENDONYM"
         :label="$t('settings.language')"
       />
+      <!-- A plain link: the landing site is outside this app and its router. -->
+      <a href="/" class="text-ink-soft hover:text-sea mt-3 block text-center text-sm">{{
+        $t('auth.about')
+      }}</a>
     </template>
   </AuthShell>
 </template>

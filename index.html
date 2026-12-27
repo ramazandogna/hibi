@@ -27,18 +27,18 @@
          back to root-relative paths, which most crawlers still follow. -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Hibi" />
-    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:url" content="%SITE_URL%/app/" />
     <meta property="og:title" content="Hibi — habit &amp; mood tracker" />
     <meta
       property="og:description"
       content="Build habits, quit what drains you, and notice how you feel."
     />
-    <meta property="og:image" content="%SITE_URL%/og.png" />
+    <meta property="og:image" content="%SITE_URL%/app/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="The Hibi mark beside the words: build habits, quit what drains you, and notice how you feel."
+      content="The Hibi mark above the words: Days go by. Hibi keeps them. A row of day squares runs below."
     />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -47,9 +47,10 @@
       name="twitter:description"
       content="Build habits, quit what drains you, and notice how you feel."
     />
-    <meta name="twitter:image" content="%SITE_URL%/og.png" />
+    <meta name="twitter:image" content="%SITE_URL%/app/og.png" />
     <script>
-      // Runs before the bundle: a dark-theme user must not see a white flash.
+      // Runs before the bundle: a dark-theme user must not see a white flash,
+      // and a chosen palette must not arrive after Hibi's own colours.
       ;(function () {
         try {
           var pref = localStorage.getItem('hibi-theme') || 'system'
@@ -57,6 +58,8 @@
             pref === 'dark' ||
             (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
           if (dark) document.documentElement.classList.add('dark')
+          var palette = localStorage.getItem('hibi-palette')
+          if (palette && palette !== 'rei') document.documentElement.dataset.palette = palette
         } catch (e) {
           /* storage blocked */
         }

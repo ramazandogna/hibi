@@ -161,7 +161,7 @@ const en = {
     saveNote: 'Save note',
     standOut: 'Why does this day stand out?',
     feelToday: 'Why does today feel like this?',
-    checkInTitle: "How's your {name} today?",
+    checkInTitle: '{name}: how was today?',
     checkInHint: 'Pick a level, then write a line about why.',
     completed: '{done} of {total} completed',
     levelLabel: '{value} — {label}',
@@ -214,6 +214,7 @@ const en = {
     themeSystem: 'System',
     themeLight: 'Light',
     themeDark: 'Dark',
+    palette: 'Palette',
     material: 'Material',
     materialQuiet: 'Quiet',
     materialGlass: 'Glass',
@@ -257,6 +258,7 @@ const en = {
     signingIn: 'Signing in...',
     noAccount: 'No account yet?',
     createOne: 'Create one',
+    about: 'What is Hibi?',
     createAccount: 'Create account',
     creatingAccount: 'Creating account...',
     alreadyHave: 'Already have an account?',
@@ -309,7 +311,7 @@ const en = {
     section: 'Reminders',
     sectionHint: 'Two a day: one to open it, one to close it. Nothing else, ever.',
     toggle: 'Daily reminders',
-    schedule: 'Morning 08:00 · Evening 21:00',
+    schedule: 'Morning 08:30 · Evening 21:00',
     background: 'Works with the app closed.',
     foregroundOnly: 'Only while Hibi is open in a tab.',
     enable: 'Turn on reminders',
@@ -438,6 +440,10 @@ const en = {
     yearTitle: 'Then one day you scroll back',
     yearBody:
       'Every square you fill is one pixel of a picture you cannot see yet. A month in, it looks like noise. A year in, it looks like evidence — and the days you left a note on are the ones you will actually stop at.',
+
+    lookTitle: 'Make it yours',
+    lookBody:
+      'Pick the light and the colours you want to open every day. You can change both in Settings whenever you like.',
 
     startTitle: 'Start with one',
     startBody:

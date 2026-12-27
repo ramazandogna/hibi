@@ -209,6 +209,7 @@ const zh: typeof en = {
     themeSystem: '跟随系统',
     themeLight: '浅色',
     themeDark: '深色',
+    palette: '配色',
     material: '质感',
     materialQuiet: '简约',
     materialGlass: '玻璃',
@@ -251,6 +252,7 @@ const zh: typeof en = {
     signingIn: '正在登录...',
     noAccount: '还没有账户？',
     createOne: '立即创建',
+    about: 'Hibi 是什么？',
     createAccount: '创建账户',
     creatingAccount: '正在创建...',
     alreadyHave: '已经有账户了？',
@@ -302,7 +304,7 @@ const zh: typeof en = {
     section: '提醒',
     sectionHint: '每天两条：一条开启这一天，一条收尾。除此之外什么都不发。',
     toggle: '每日提醒',
-    schedule: '早上 08:00 · 晚上 21:00',
+    schedule: '早上 08:30 · 晚上 21:00',
     background: '应用关闭时也能收到。',
     foregroundOnly: '仅在 Hibi 打开时。',
     enable: '开启提醒',
@@ -428,6 +430,9 @@ const zh: typeof en = {
     yearTitle: '然后某一天，你往回翻',
     yearBody:
       '你填上的每个方块，都是一幅你还看不见的图上的一个像素。一个月后它像噪点，一年后它像证据——而你真正会停下来看的，是那些留了笔记的日子。',
+
+    lookTitle: '选成你喜欢的样子',
+    lookBody: '选一种你每天都想打开的明暗和配色。以后随时可以在设置里更改。',
 
     startTitle: '先从一个开始',
     startBody:

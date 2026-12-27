@@ -53,8 +53,8 @@ self.addEventListener('push', (event) => {
   event.waitUntil(
     self.registration.showNotification(payload.title, {
       body: payload.body,
-      icon: '/pwa-192.png',
-      badge: '/pwa-192.png',
+      icon: new URL('pwa-192.png', self.registration.scope).href,
+      badge: new URL('pwa-192.png', self.registration.scope).href,
       tag: payload.tag ?? 'hibi',
       data: { url: payload.url ?? '/' },
     }),
@@ -64,7 +64,12 @@ self.addEventListener('push', (event) => {
 self.addEventListener('notificationclick', (event) => {
   event.notification.close()
 
-  const target = (event.notification.data as { url?: string } | undefined)?.url ?? '/'
+  // The sender still says "/", which is the landing site now. Anything outside
+  // the app's own scope opens the app's front door instead.
+  const { scope } = self.registration
+  const asked = (event.notification.data as { url?: string } | undefined)?.url ?? scope
+  const { href } = new URL(asked, scope)
+  const target = href.startsWith(scope) ? href : scope
 
   // Focus an open tab rather than opening a second one — someone tapping a
   // reminder wants the app they already have, at the screen it names.

@@ -210,6 +210,7 @@ const ja: typeof en = {
     themeSystem: 'システム',
     themeLight: 'ライト',
     themeDark: 'ダーク',
+    palette: 'カラーパレット',
     material: '質感',
     materialQuiet: '標準',
     materialGlass: 'ガラス',
@@ -253,6 +254,7 @@ const ja: typeof en = {
     signingIn: 'サインイン中...',
     noAccount: 'アカウントをお持ちでない方',
     createOne: '新規作成',
+    about: 'Hibi とは？',
     createAccount: 'アカウントを作成',
     creatingAccount: '作成中...',
     alreadyHave: 'すでにアカウントをお持ちですか？',
@@ -305,7 +307,7 @@ const ja: typeof en = {
     section: 'リマインダー',
     sectionHint: '1 日 2 回。1 日を開く合図と、閉じる合図。それ以外は送りません。',
     toggle: '毎日のリマインダー',
-    schedule: '朝 08:00 ・ 夜 21:00',
+    schedule: '朝 08:30 ・ 夜 21:00',
     background: 'アプリを閉じていても届きます。',
     foregroundOnly: 'Hibi をタブで開いている間だけ。',
     enable: 'リマインダーをオンにする',
@@ -432,6 +434,9 @@ const ja: typeof en = {
     yearTitle: 'そしてある日、さかのぼる',
     yearBody:
       '埋めたマスはすべて、まだ見えていない絵の 1 ピクセルです。1 か月ではただのノイズに見えます。1 年経つと、証拠に見えます。そして本当に手を止めるのは、メモを残した日です。',
+
+    lookTitle: '自分の色にする',
+    lookBody: '毎日開きたくなる明るさと色を選んでください。どちらもあとから設定で変えられます。',
 
     startTitle: 'ひとつから始める',
     startBody:

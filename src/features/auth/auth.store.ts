@@ -7,6 +7,14 @@ import type { User } from '@supabase/supabase-js'
 
 import { queryClient } from '@/app/providers/query'
 
+/**
+ * Where Supabase sends the browser back to: the app, not the domain's root.
+ *
+ * Has to be listed under Redirect URLs in the Supabase dashboard; an unlisted
+ * address silently falls back to the project's Site URL.
+ */
+const appUrl = () => new URL(import.meta.env.BASE_URL, window.location.origin).href
+
 export const useAuthStore = defineStore('auth', () => {
   const user = shallowRef<User | null>(null)
   const isReady = ref(false)
@@ -35,7 +43,11 @@ export const useAuthStore = defineStore('auth', () => {
     email: string,
     password: string,
   ): Promise<{ needsEmailConfirmation: boolean }> {
-    const { data, error } = await supabase.auth.signUp({ email, password })
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: { emailRedirectTo: appUrl() },
+    })
     if (error) throw error
 
     if (data.session) user.value = data.session.user
@@ -61,7 +73,7 @@ export const useAuthStore = defineStore('auth', () => {
 
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
-      options: { redirectTo: window.location.origin },
+      options: { redirectTo: appUrl() },
     })
 
     if (error) throw error

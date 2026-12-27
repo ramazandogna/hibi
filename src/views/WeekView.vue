@@ -347,7 +347,7 @@ function score(habitId: string, target: number): string {
                 <!-- The visual cell stays 24px; the button around it is 40px so
                      a thumb has something to land on. -->
                 <span
-                  class="rounded-cell size-6"
+                  class="rounded-day size-6"
                   :class="
                     dayCellClass({
                       kind: habit.kind,
