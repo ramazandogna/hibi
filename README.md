@@ -8,7 +8,8 @@
   something you can read back.</p>
 
   <p>
-    <a href="https://hibi-habit.vercel.app"><strong>Open the app →</strong></a>
+    <a href="https://hibi-habit.vercel.app/app/"><strong>Open the app →</strong></a> ·
+    <a href="https://hibi-habit.vercel.app/en">See the site</a>
   </p>
 
   <p>
@@ -42,7 +43,7 @@ Four screens: **Today** (five days plus a large button for today), **Week**
 heatmap), and **Profile / Settings**.
 
 Available in **English, Turkish, Japanese and Chinese**, with light and dark
-themes and a configurable week start.
+themes, ten colour palettes, four materials and a configurable week start.
 
 It installs to the Home Screen, works offline for reading, and sends a morning
 and an evening reminder through Web Push — delivered by a scheduled Postgres job
@@ -85,12 +86,31 @@ migrations in [`supabase/migrations/`](supabase/migrations), in order.
 
 | Command          | What it does                                          |
 | ---------------- | ----------------------------------------------------- |
-| `pnpm dev`       | Dev server                                            |
+| `pnpm dev`       | Dev server of the app                                 |
+| `pnpm dev:site`  | Dev server of the landing site                        |
 | `pnpm build`     | Type-check and build                                  |
 | `pnpm check`     | Everything CI runs: format, lint, types, tests, build |
 | `pnpm test:unit` | Vitest, watch mode                                    |
 | `pnpm lint`      | oxlint + ESLint, with `--fix`                         |
 | `pnpm types:db`  | Regenerate `database.types.ts` from the live schema   |
+
+## Where it is served
+
+The app lives under **`/app/`**. The root of the domain is the landing site, in
+Turkish at `/` and in English at `/en`: a second, small Vue app in
+[`site/`](site), prerendered with [vite-ssg](https://github.com/antfu-collective/vite-ssg)
+and coloured by rei-kit's palettes. `pnpm build` writes the site to `dist/` and
+then the app to `dist/app/`.
+
+The phones on the landing site are the app's own markup and styles, not
+pictures, so they follow the palette and theme of the page. They are taken with
+`pnpm site:screens`; run it after the app's look has changed.
+
+`site/public/sw.js` moves browsers that installed Hibi at the root over to the
+new address without losing their reminders, so it has to stay.
+
+Supabase needs `<origin>/app/` listed under Authentication → URL Configuration →
+Redirect URLs, or Google sign-in returns to the root instead.
 
 ## How it is put together
 

@@ -1,6 +1,15 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
+  "redirects": [
+    { "source": "/app", "destination": "/app/", "permanent": true },
+    {
+      "source": "/:screen(week|year|profile|settings|login|signup)",
+      "destination": "/app/:screen",
+      "permanent": true
+    },
+    { "source": "/habit/:id", "destination": "/app/habit/:id", "permanent": true }
+  ],
+  "rewrites": [{ "source": "/app/(.*)", "destination": "/app/index.html" }],
   "headers": [
     {
       "source": "/(.*)",
@@ -15,7 +24,7 @@
       ]
     },
     {
-      "source": "/sw.js",
+      "source": "/(sw.js|app/sw.js)",
       "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
     }
   ]
