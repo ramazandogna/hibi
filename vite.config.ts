@@ -7,6 +7,9 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // The app lives under /app/. The root of the domain belongs to the landing
+  // site, so nothing here may assume it is served from "/".
+  base: '/app/',
   plugins: [
     /**
      * Absolute URLs for the social card.
@@ -36,6 +39,9 @@ export default defineConfig({
       filename: 'sw.ts',
       includeAssets: ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png'],
       manifest: {
+        // The identity every copy installed before the move already has. Without
+        // it the browser derives one from start_url and treats this as a new app.
+        id: '/',
         name: 'Hibi — habit & mood tracker',
         short_name: 'Hibi',
         description: 'Build habits, quit what drains you, and notice how you feel.',
@@ -44,8 +50,8 @@ export default defineConfig({
         background_color: '#F4FAF8',
         display: 'standalone',
         orientation: 'portrait',
-        start_url: '/',
-        scope: '/',
+        start_url: '/app/',
+        scope: '/app/',
         icons: [
           { src: 'pwa-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'pwa-512.png', sizes: '512x512', type: 'image/png' },
@@ -101,6 +107,8 @@ export default defineConfig({
     __INTLIFY_PROD_DEVTOOLS__: false,
   },
   build: {
+    // dist/ is the whole site; the app is one folder of it.
+    outDir: 'dist/app',
     rollupOptions: {
       output: {
         /**

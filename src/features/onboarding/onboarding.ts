@@ -3,6 +3,7 @@ import type { Component } from 'vue'
 
 import TourCompound from './components/visuals/TourCompound.vue'
 import TourCue from './components/visuals/TourCue.vue'
+import TourLook from './components/visuals/TourLook.vue'
 import TourModes from './components/visuals/TourModes.vue'
 import TourNote from './components/visuals/TourNote.vue'
 import TourStreak from './components/visuals/TourStreak.vue'
@@ -65,6 +66,7 @@ export const ONBOARDING_STEPS: readonly [OnboardingStep, ...OnboardingStep[]] = 
   { key: 'cue', accent: 'amber', visual: TourCue, sourceKey: 'onboarding.cueSource' },
   { key: 'record', accent: 'amber', visual: TourNote, sourceKey: 'onboarding.recordSource' },
   { key: 'year', accent: 'deep', visual: TourYear },
+  { key: 'look', accent: 'sea', visual: TourLook },
   { key: 'start', accent: 'leaf', variant: 'cover' },
 ]
 

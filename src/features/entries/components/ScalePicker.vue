@@ -39,17 +39,17 @@ function submit() {
         @click="selected = level.value"
       >
         <span
-          class="bg-sea flex size-12 items-center justify-center rounded-full text-base font-semibold text-white transition-transform duration-150"
+          class="bg-scale text-on-scale flex size-12 items-center justify-center rounded-full text-base font-semibold transition-transform duration-150"
           :class="[
             level.opacity,
-            selected === level.value ? 'ring-sea scale-110 ring-2 ring-offset-2' : '',
+            selected === level.value ? 'ring-scale scale-110 ring-2 ring-offset-2' : '',
           ]"
         >
           {{ level.value }}
         </span>
         <span
           class="text-[11px] leading-none"
-          :class="selected === level.value ? 'text-sea font-semibold' : 'text-ink-soft'"
+          :class="selected === level.value ? 'text-scale font-semibold' : 'text-ink-soft'"
         >
           {{ $t(`level.${level.value}`) }}
         </span>
@@ -72,7 +72,7 @@ function submit() {
       :rows="4"
       maxlength="280"
       :placeholder="$t('entry.feelToday')"
-      class="border-hair bg-surface text-ink rounded-card focus-visible:outline-sea border p-3 focus-visible:outline-2 focus-visible:outline-offset-1"
+      control-class="control text-ink rounded-card focus-ring p-3"
     />
 
     <BaseButton :disabled="selected === null" @click="submit">{{ $t('common.save') }}</BaseButton>

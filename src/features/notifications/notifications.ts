@@ -60,8 +60,8 @@ export async function showNotification(title: string, body: string, tag: string)
 
   const options: NotificationOptions = {
     body,
-    icon: '/pwa-192.png',
-    badge: '/pwa-192.png',
+    icon: `${import.meta.env.BASE_URL}pwa-192.png`,
+    badge: `${import.meta.env.BASE_URL}pwa-192.png`,
     // Same tag replaces rather than stacks: two mornings in a row should not
     // leave two identical cards in the tray.
     tag,

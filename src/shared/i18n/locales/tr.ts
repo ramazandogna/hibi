@@ -157,7 +157,7 @@ const tr: typeof en = {
     saveNote: 'Notu kaydet',
     standOut: 'Bu günü farklı kılan neydi?',
     feelToday: 'Bugün neden böyle hissettiriyor?',
-    checkInTitle: 'Bugün {name} nasıl?',
+    checkInTitle: '{name}: bugün nasıl?',
     checkInHint: 'Bir seviye seç, sonra nedenini bir cümleyle yaz.',
     completed: '{total} görevin {done} tanesi tamam',
     levelLabel: '{value} — {label}',
@@ -210,6 +210,7 @@ const tr: typeof en = {
     themeSystem: 'Sistem',
     themeLight: 'Açık',
     themeDark: 'Koyu',
+    palette: 'Renk paleti',
     material: 'Malzeme',
     materialQuiet: 'Sade',
     materialGlass: 'Cam',
@@ -254,6 +255,7 @@ const tr: typeof en = {
     signingIn: 'Giriş yapılıyor...',
     noAccount: 'Hesabın yok mu?',
     createOne: 'Hemen oluştur',
+    about: 'Hibi nedir?',
     createAccount: 'Hesap oluştur',
     creatingAccount: 'Hesap oluşturuluyor...',
     alreadyHave: 'Zaten hesabın var mı?',
@@ -306,7 +308,7 @@ const tr: typeof en = {
     section: 'Hatırlatmalar',
     sectionHint: 'Günde iki tane. Biri günü açar, biri kapatır.',
     toggle: 'Günlük hatırlatmalar',
-    schedule: 'Sabah 08:00 · Akşam 21:00',
+    schedule: 'Sabah 08:30 · Akşam 21:00',
     background: 'Uygulama kapalıyken de gelir.',
     foregroundOnly: 'Şimdilik yalnızca Hibi açıkken gelir.',
     enable: 'Hatırlatmaları aç',
@@ -433,6 +435,10 @@ const tr: typeof en = {
     yearTitle: 'Sonra bir gün geriye kaydırıyorsun',
     yearBody:
       'Doldurduğun her kare, henüz göremediğin bir resmin tek pikseli. Bir ay sonra gürültü gibi duruyor. Bir yıl sonra kanıt gibi — ve gerçekten durup bakacağın günler, not bıraktıkların olacak.',
+
+    lookTitle: 'Kendine göre yap',
+    lookBody:
+      'Her gün açmak isteyeceğin ışığı ve renkleri seç. İkisini de istediğin zaman Ayarlar’dan değiştirebilirsin.',
 
     startTitle: 'Bir tane ile başla',
     startBody:

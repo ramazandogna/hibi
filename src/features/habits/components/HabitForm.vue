@@ -76,7 +76,7 @@ const onSubmit = handleSubmit(async (formValues) => {
           variant="unstyled"
           :pressed="targetPerWeek === day"
           class="flex h-11 flex-1 items-center justify-center rounded-xl text-sm font-medium transition-colors select-none"
-          :class="targetPerWeek === day ? 'bg-sea text-white' : 'text-ink-soft'"
+          :class="targetPerWeek === day ? 'bg-sea text-on-primary' : 'text-ink-soft'"
           @click="targetPerWeek = day"
         >
           {{ day }}

@@ -18,6 +18,9 @@
 /* rei-kit's four materials, chosen in Settings. Quiet is the absence of the
    attribute, so somebody who never opens Settings sees no change. */
 @import 'rei-kit/materials.css';
+/* rei-kit's ten palettes. Rei is the absence of the attribute and leaves Hibi's
+   own pigments alone; the bridge at the end of the night block does the rest. */
+@import 'rei-kit/palettes.css';
 
 /* Scoped styles of the kit's components (BaseSheet, TabBar, ...). They ship as
    plain [data-v-*] rules, so nothing here can collide with Hibi's own CSS. */
@@ -61,14 +64,27 @@
 
   /* Metin, dolu bir rolün üstünde. Beyaz, yaprak yeşili ve kehribar üstünde
      2.2:1 okunuyordu; rei-kit 2 bu rolleri ekledi ve bunlar Hibi'nin kendi
-     renklerinde WCAG AA'yı geçen değerler. Hibi koyu modda da aynı dolguları
-     kullandığı için .dark bloğunda tekrar edilmeleri gerekmiyor. */
+     renklerinde WCAG AA'yı geçen değerler. Koyu modda dolgular açıldığı için
+     .dark bloğu bunların koyu karşılıklarını verir. */
   --color-on-primary: #ffffff;
   --color-on-accent: #ffffff;
   --color-on-positive: #07141a;
   --color-on-negative: #ffffff;
   --color-on-warning: #07141a;
+
+  /* Ember is Hibi's own red and has no role alias, so it needs its own text
+     colour: white on it is 3.6:1, under AA for anything but large text. */
+  --color-on-ember: #07141a;
   --color-muted: var(--color-mist); /* sakin yüzey */
+
+  /* The rated mode. Sea in Hibi's own colours, but a role of its own, because
+     in two palettes the primary is too close to one of the other modes. */
+  --color-scale: var(--color-sea);
+  --color-on-scale: var(--color-on-primary);
+
+  /* A day is a square with soft corners, the same shape on every screen and on the
+     landing site. A percentage, because a day is drawn from 10px to 24px. */
+  --radius-day: 31%;
 
   /* Ölçek. The radii and the font come from the kit; only this one is Hibi's,
      because nothing in the kit knows about a phone shell's height. */
@@ -86,6 +102,50 @@
   --color-ink-soft: #8fa8b2;
   --color-hair: #1c3945;
   --color-mist: #12303a; /* boş hücre karanlıkta da "boş" görünmeli */
+
+  /* The pigments themselves, at night. Sea and deep are dark blues: as text on
+     the night surface they measured about 2.4:1, which hid the wordmark's end,
+     the active tab and the rated heading. These are rei-kit's own night values
+     for Rei. The fills are lighter, so the text on them turns dark. */
+  --color-sea: #5fb0c9;
+  --color-deep: #8cb8e0;
+  --color-ember: #f07a6f;
+  --color-alert: #f07a6f;
+  --color-amber: #e6ad58;
+  --color-on-primary: #07141a;
+  --color-on-accent: #07141a;
+  --color-on-negative: #07141a;
+
+  /* `muted` is aliased to `mist` in @theme, and @theme compiles to `:root`
+     while the kit's own `.dark` arrives after it — so without this line the
+     empty cell takes the kit's colour at night rather than Hibi's. The two
+     values happen to match today, which is why nothing looked wrong and why
+     `checkStyling` is the thing that found it. */
+  --color-muted: var(--color-mist);
+}
+
+/* ---- Palettes ----
+   The other direction of the bridge above: a chosen palette sets the kit's
+   roles, and Hibi's pigments follow them, so every `bg-leaf` in the app is
+   repainted without being renamed. After `.dark`, whose values it replaces. */
+[data-palette] {
+  --color-sea: var(--color-primary);
+  --color-deep: var(--color-accent);
+  --color-leaf: var(--color-positive);
+  --color-ember: var(--color-negative);
+  --color-on-ember: var(--color-on-negative);
+  --color-alert: var(--color-negative);
+  --color-amber: var(--color-warning);
+  --color-mist: var(--color-muted);
+}
+
+/* Colour is how Hibi says which mode a day belongs to. Sakura's primary is
+   nearly its red and Matcha's nearly its green, so there the rated mode takes
+   the warning colour. palettes.spec.ts measures every palette. */
+[data-palette='sakura'],
+[data-palette='matcha'] {
+  --color-scale: var(--color-warning);
+  --color-on-scale: var(--color-on-warning);
 }
 
 /* ---- Uygulama kabuğu için temel davranışlar ---- */

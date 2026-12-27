@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { CalendarDays, GraduationCap, Palette, Layers } from 'lucide-vue-next'
+import { CalendarDays, GraduationCap, Layers, Palette, SunMoon } from 'lucide-vue-next'
 
 import LanguagePicker from './LanguagePicker.vue'
+import PalettePicker from './PalettePicker.vue'
+import ThemePicker from './ThemePicker.vue'
 import { useProfile, useUpdateProfile } from '../profile.queries'
 import { useOnboarding } from '@/features/onboarding/onboarding'
 import {
@@ -12,24 +14,16 @@ import {
   SettingsRow,
   MATERIALS,
   useMaterial,
-  useTheme,
 } from 'rei-kit'
-import type { Material, ThemePreference } from 'rei-kit'
+import type { Material } from 'rei-kit'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
 
 const { data: profile } = useProfile()
 const update = useUpdateProfile()
-const theme = useTheme()
 const material = useMaterial()
 const tour = useOnboarding()
-
-const THEME_OPTIONS = computed(() => [
-  { value: 'system' as ThemePreference, label: t('settings.themeSystem') },
-  { value: 'light' as ThemePreference, label: t('settings.themeLight') },
-  { value: 'dark' as ThemePreference, label: t('settings.themeDark') },
-])
 
 /* rei-kit's materials. Stored on the device rather than the profile: how the
    app looks on this phone is not a fact about the account. */
@@ -48,18 +42,6 @@ const WEEK_OPTIONS = computed(() => [
   { value: 0, label: t('settings.sunday') },
 ])
 
-/**
- * The theme is written to two places: the local singleton so the change is
- * instant, and the profile row so the next device agrees.
- */
-const themeModel = computed<ThemePreference>({
-  get: () => theme.value,
-  set: (next) => {
-    theme.value = next
-    update.mutate({ theme: next })
-  },
-})
-
 // `?? 1` rather than a blank control: the row may still be loading, and an
 // unselected segmented control looks broken.
 const weekModel = computed<number>({
@@ -71,8 +53,11 @@ const weekModel = computed<number>({
 <template>
   <div class="flex flex-col gap-6">
     <SettingsGroup :title="$t('settings.appearance')">
-      <SettingsRow :label="$t('settings.theme')" :icon="Palette" stacked>
-        <SegmentedControl v-model="themeModel" :options="THEME_OPTIONS" />
+      <SettingsRow :label="$t('settings.theme')" :icon="SunMoon" stacked>
+        <ThemePicker />
+      </SettingsRow>
+      <SettingsRow :label="$t('settings.palette')" :icon="Palette" stacked>
+        <PalettePicker />
       </SettingsRow>
       <SettingsRow :label="$t('settings.material')" :icon="Layers" stacked>
         <SegmentedControl v-model="material" :options="MATERIAL_OPTIONS" />

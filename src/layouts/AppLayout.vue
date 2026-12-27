@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { defineAsyncComponent, onMounted, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 
 import { Plus } from 'lucide-vue-next'
 
 import { useOnboarding } from '@/features/onboarding/onboarding'
+import { carryPushOver } from '@/features/notifications/push'
 import { useReminders } from '@/features/notifications/use-reminders'
 import { BaseSheet } from 'rei-kit'
 import { FabButton, OfflineBanner } from 'rei-kit/app'
@@ -26,6 +28,7 @@ const OnboardingTour = defineAsyncComponent(
 )
 
 useReminders()
+onMounted(carryPushOver)
 
 // First run only. Mounted here rather than in a view so it survives tab
 // switches and covers the chrome as well as the page.
@@ -44,7 +47,12 @@ watch(tour.isOpen, (open) => {
   if (open) tourMounted.value = true
 })
 
-/** Creating a habit is reachable from every screen, not just Profile. */
+const route = useRoute()
+
+/**
+ * Creating a habit is reachable from every tab, not just Profile. Settings and a
+ * habit's own page are for something else, and there the button covered it.
+ */
 const createOpen = ref(false)
 </script>
 
@@ -63,7 +71,7 @@ const createOpen = ref(false)
       <slot />
     </main>
 
-    <FabButton :label="$t('habit.new')" @click="createOpen = true">
+    <FabButton v-if="route.meta.tab" :label="$t('habit.new')" @click="createOpen = true">
       <Plus />
     </FabButton>
 
